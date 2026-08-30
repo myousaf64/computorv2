@@ -28,3 +28,10 @@ python3 test_computorv2.py
   `4 * x + 3`. Numeric evaluation is exact; only the printed form differs.
 - Matrix power via `^` is not implemented.
 - `PROGRESS.md` is the development log.
+
+## TODO
+
+- [ ] Function display only constant-folds. Collect the body as a polynomial form
+      before printing, so `funC(x) = 4x + 5 - 2` shows as `4 * x + 3`.
+- [ ] Implement matrix power via `^`.
+- [ ] Support `= ?` to echo a stored variable or function.
