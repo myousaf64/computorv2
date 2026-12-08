@@ -20,18 +20,19 @@ python3 test_computorv2.py
 
 ## Notes
 
-- Supports `+ - * / %`, integer power `^`, matrix multiplication `**` against
-  term-to-term `*`, parentheses, unary minus and implicit multiplication
-  (`4x`, `2i`, `2(...)`).
-- Known gap: function display constant-folds but does not combine like terms
-  across a symbolic term, so `funC(x) = 4x + 5 - 2` prints as written rather than
-  `4 * x + 3`. Numeric evaluation is exact; only the printed form differs.
-- Matrix power via `^` is not implemented.
-- `PROGRESS.md` is the development log.
+- Supports `+ - * / %`, integer power `^` (scalars and square matrices, max
+  exponent 10000), matrix multiplication `**` against term-to-term `*`,
+  parentheses, unary minus and implicit multiplication (`4x`, `2i`, `2(...)`).
+- Names are case insensitive. `i` is reserved for the imaginary unit.
+- Function display combines like terms and divides polynomials exactly, so
+  `funC(x) = 4x + 5 - 2` shows as `4 * x + 3`. Terms print in first-appearance
+  order. Non-polynomial bodies fall back to constant folding.
+- `name = ?` and `f(x) = ?` echo a stored variable or function.
+- Equations of degree <= 2 accept complex coefficients and function calls
+  (`funA(x) = y ?`).
 
 ## TODO
 
-- [ ] Function display only constant-folds. Collect the body as a polynomial form
-      before printing, so `funC(x) = 4x + 5 - 2` shows as `4 * x + 3`.
-- [ ] Implement matrix power via `^`.
-- [ ] Support `= ?` to echo a stored variable or function.
+- [x] Function display collects the body as a polynomial before printing.
+- [x] Matrix power via `^`.
+- [x] `= ?` echoes a stored variable or function.
