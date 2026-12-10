@@ -7,7 +7,7 @@ written from scratch: no native complex, no external library. A 42 Abu Dhabi pro
 ## Run
 
 ```
-python3 computorv2.py
+./computorv2
 ```
 
 Then type expressions. `exit`, `quit` or EOF ends the session.
